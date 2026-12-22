@@ -1,0 +1,225 @@
+/* =========================================================
+   pilar najera — portfolio
+   one stylesheet for every page.
+   change the colors here and the whole site changes.
+   ========================================================= */
+
+:root {
+  --pink:        #ffc4e1;
+  --hot-pink:    #ff2e93;
+  --blue:        #0033ff;   /* bright blue: text, links, borders */
+  --neon-green:  #39ff14;
+  --white:       #ffffff;
+  --stripe-pink: #ffa0d0;   /* page background: #ff42a2 mixed with white. lighter = closer to #ffffff */
+
+  /* swap these two to flip the look (white outside, pink boxes) */
+  --page-bg: var(--pink);
+  --box-bg:  var(--white);
+
+  --border: 2px solid var(--blue);   /* one even border used everywhere */
+  --font: "Times New Roman", Times, serif;
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--blue);
+  background-color: var(--stripe-pink);
+}
+
+/* the centered column */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ---------- boxes + headings ---------- */
+.box {
+  background: var(--box-bg);
+  border: var(--border);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 0 0 4px;
+  color: var(--blue);
+}
+
+/* section titles look like a little title bar */
+h2.bar {
+  background: var(--blue);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-align: center;
+  padding: 4px 8px;
+  margin: 0 0 16px;
+}
+
+.tagline { margin: 0 0 24px; font-style: italic; }
+
+/* ---------- links: classic underlined ---------- */
+a { color: var(--blue); }
+a:hover {
+  background: var(--neon-green);
+  color: var(--blue);
+}
+
+/* ---------- welcome / about ---------- */
+#welcome { text-align: center; }
+
+.about-graphic {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 16px;
+  border: var(--border);
+}
+.about-graphic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.about-text {
+  font-size: 22px;
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+
+/* ---------- 3x2 work grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  text-decoration: none;
+  color: var(--blue);
+}
+.card:hover { background: none; }
+.card:hover .thumb { border-color: var(--hot-pink); }
+.card:hover .caption { background: var(--neon-green); }
+
+.thumb {
+  aspect-ratio: 1 / 1;            /* always square */
+  border: var(--border);
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;              /* crops any image to the square */
+  display: block;
+}
+
+.caption {
+  margin: 6px 0 0;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* blank rectangle stand-in for images */
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--pink);
+}
+
+/* ---------- contact + footer ---------- */
+#contact { text-align: center; }
+
+footer {
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ---------- category pages ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.arrows { display: flex; gap: 8px; }
+
+.arrow, .home {
+  display: inline-block;
+  background: var(--box-bg);
+  border: var(--border);
+  padding: 4px 10px;
+  text-decoration: none;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.arrow:hover, .home:hover { background: var(--neon-green); }
+
+/* the arrow that goes nowhere (first/last page) */
+.arrow.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.category-title {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.project { margin-bottom: 40px; }
+.project:last-child { margin-bottom: 0; }
+
+.media {
+  border: var(--border);
+  background: var(--pink);
+}
+/* images keep their own shape */
+.media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.media video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: var(--blue);
+}
+/* openprocessing / p5 embeds */
+.media.embed { aspect-ratio: 1 / 1; }
+.media iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.empty { text-align: center; font-style: italic; }
+
+.project h2 { font-size: 20px; font-weight: bold; margin: 0; }
+.medium { margin: 0; font-style: italic; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 34px; }
+}
+
+/* short write-up under each project */
+.description { margin: 6px 0 12px; max-width: 640px; }
+
+/* several images in one project stack with a small gap */
+.media + .media { margin-top: 12px; }
+.thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* live sketch as a thumbnail: clicks go to the card link, not the sketch */
+.thumb iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
